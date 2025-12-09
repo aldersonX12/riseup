@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindset - Carol S. Dweck | RiseUp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@1,400..700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        /* Reader-focused styles */
+        .book-reader { max-width: 72ch; margin: 0 auto; font-size: 1.06rem; line-height: 1.8; color: #1f2937; }
+        .book-article { padding: 1.25rem; border-radius: 12px; background: white; box-shadow: 0 8px 22px rgba(15,23,42,0.06); }
+        .summary p { margin-bottom: 1rem; }
+        .reader-card { border-radius: 14px; transition: transform .25s ease, box-shadow .25s ease; }
+        .reader-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15,23,42,0.08); }
+        .hidden-content { max-height: 0; overflow: hidden; transition: max-height 0.45s ease, padding 0.25s ease; }
+        .show-content { max-height: 1200px; }
+        /* Card polish: smooth lift on hover for summary cards */
+        .bg-gradient-to-br.rounded-lg { transition: transform .25s ease, box-shadow .25s ease; border-radius: 14px; }
+        .bg-gradient-to-br.rounded-lg:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15,23,42,0.08); }
+        .mobile-menu-animated { max-height: 0; overflow: hidden; transition: max-height 350ms ease, opacity 250ms ease; opacity: 0; }
+        .mobile-menu-animated.open { max-height: 40rem; opacity: 1; }
+    </style>
+    </head>
+    <body class="bg-gray-50 text-gray-800">
+    <header class="bg-white shadow-md sticky top-0 z-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                    <a href="index.html" class="text-3xl font-bold text-teal-700">
+                <span class="inline-block transform rotate-6 text-yellow-500">🔥</span> RiseUp
+            </a>
+            
+            <div class="flex items-center space-x-6">
+                    <nav class="hidden md:flex space-x-8">
+                    <a href="index.html#featured" class="text-gray-600 hover:text-teal-600 transition duration-300 font-medium">Featured</a>
+                    <a href="index.html#quotes" class="text-gray-600 hover:text-teal-600 transition duration-300 font-medium">Quotes</a>
+                    <a href="index.html#contact" class="text-white bg-teal-600 px-4 py-2 rounded-lg hover:bg-teal-700 transition duration-300">Back Home</a>
+                </nav>
+                
+            </div>
+            
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-teal-600 focus:outline-none" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        
+        <nav id="mobile-menu" class="mobile-menu-animated md:hidden pb-4 pt-2 border-t border-gray-100 bg-white">
+            <div class="space-y-1 px-4 py-3">
+                <a href="index.html" class="block rounded-lg px-3 py-2 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition duration-150">Home</a>
+                <a href="index.html#featured" class="block rounded-lg px-3 py-2 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition duration-150">Featured</a>
+                <a href="index.html#quotes" class="block rounded-lg px-3 py-2 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition duration-150">Quotes</a>
+                
+            </div>
+        </nav>
+    </header>
+
+    <section class="py-12 sm:py-20 bg-gradient-to-br from-indigo-50 to-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="md:col-span-1">
+                    <img src="https://cf.shopee.ph/file/sg-11134201-22100-cm8rloo1ulivb7" alt="Mindset" class="rounded-2xl shadow-xl w-full">
+                    <div class="mt-6 space-y-3">
+                        <a href="#" class="block w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold text-center hover:bg-indigo-700 transition">Get Your Copy</a>
+                        <button class="w-full bg-white border-2 border-teal-600 text-teal-600 py-3 rounded-lg font-semibold hover:bg-teal-50 transition">Add to Wishlist</button>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h1 class="text-5xl font-bold text-gray-900 mb-2">Mindset</h1>
+                    <p class="text-2xl text-indigo-600 font-semibold mb-4">Carol S. Dweck</p>
+                    
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="flex text-yellow-400">★★★★★</div>
+                        <span class="text-gray-600">(2,289 reviews)</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-8 p-4 bg-white rounded-lg border border-indigo-100">
+                        <div>
+                            <p class="text-gray-600 text-sm">Published</p>
+                            <p class="font-semibold text-gray-900">February 2006</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Pages</p>
+                            <p class="font-semibold text-gray-900">276</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Language</p>
+                            <p class="font-semibold text-gray-900">English</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Category</p>
+                            <p class="font-semibold text-gray-900">Psychology</p>
+                        </div>
+                    </div>
+
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Groundbreaking research on how your beliefs shape your abilities. Discover the power of a growth mindset and how it can transform your potential for success.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 book-article book-reader">
+                <h3 class="text-2xl font-semibold text-gray-900 mb-4">Summary</h3>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    <span class="font-semibold">Mindset</span> by Carol S. Dweck introduces the transformative concept of fixed vs. growth mindset. The book explains how our beliefs about our abilities profoundly influence our success, resilience, and personal growth.
+                </p>
+
+                <!-- Interactive Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- Card 1: Fixed vs Growth -->
+                    <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-lg border-2 border-red-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-red-500 to-orange-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                🧠 Fixed vs. Growth Mindset
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <div class="space-y-4">
+                                <div className="p-4 bg-red-100 rounded-lg">
+                                    <p className="font-bold text-red-900 mb-2">❌ Fixed Mindset</p>
+                                    <ul className="text-sm text-gray-700 space-y-1">
+                                        <li>✗ "I'm just not good at math"</li>
+                                        <li>✗ Abilities are carved in stone</li>
+                                        <li>✗ Avoid challenges (might fail)</li>
+                                        <li>✗ Give up when it gets hard</li>
+                                    </ul>
+                                </div>
+                                <div className="p-4 bg-green-100 rounded-lg">
+                                    <p className="font-bold text-green-900 mb-2">✅ Growth Mindset</p>
+                                    <ul className="text-sm text-gray-700 space-y-1">
+                                        <li>✓ "I'm not good at math YET"</li>
+                                        <li>✓ Abilities can be developed</li>
+                                        <li>✓ Embrace challenges to learn</li>
+                                        <li>✓ Persist through difficulties</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <p className="mt-4 p-3 bg-blue-100 rounded text-blue-900 font-semibold text-sm">💡 One small word changes EVERYTHING: YET!</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Challenges -->
+                    <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg border-2 border-yellow-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-yellow-500 to-orange-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                ⛰️ Embracing Challenges
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <p className="text-gray-700 mb-4 font-semibold text-orange-700">Reframe how you see obstacles:</p>
+                            <div className="space-y-3 text-sm text-gray-700">
+                                <div className="p-3 bg-orange-100 rounded border-l-4 border-orange-500">
+                                    <p className="font-bold">Old: "This is too hard"</p>
+                                    <p className="text-xs">→ Quit</p>
+                                </div>
+                                <div className="p-3 bg-green-100 rounded border-l-4 border-green-500">
+                                    <p className="font-bold">New: "This is a challenge!"</p>
+                                    <p className="text-xs">→ Grow stronger by solving it</p>
+                                </div>
+                            </div>
+                            <p className="mt-4 p-3 bg-yellow-100 rounded text-yellow-900 font-semibold text-sm">🎯 Challenges aren't punishment—they're opportunities!</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Failure & Learning -->
+                    <div class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg border-2 border-purple-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-purple-500 to-blue-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                📚 Learning from Failure
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <p className="text-gray-700 mb-4 font-semibold text-purple-700">Failure is data, not destiny:</p>
+                            <div className="space-y-3 text-sm">
+                                <div className="p-3 bg-red-100 rounded">
+                                    <p className="font-bold text-red-900">Fixed: "I failed. I'm a failure."</p>
+                                    <p className="text-gray-700 text-xs">→ Identity is damaged</p>
+                                </div>
+                                <div className="p-3 bg-green-100 rounded">
+                                    <p className="font-bold text-green-900">Growth: "I failed. What can I learn?"</p>
+                                    <p className="text-gray-700 text-xs">→ Extract lesson and try again</p>
+                                </div>
+                            </div>
+                            <p className="mt-4 p-3 bg-purple-100 rounded text-purple-900 font-semibold text-sm">🔄 Failure = Feedback for improvement!</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: The Power of Effort -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border-2 border-green-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-green-500 to-emerald-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                💪 The Power of Effort
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <p className="text-gray-700 mb-4 font-semibold text-green-700">Effort IS the path to mastery:</p>
+                            <div className="space-y-2 text-sm text-gray-700">
+                                <p>❌ Fixed: "If I have to work hard, I'm not naturally talented"</p>
+                                <p>✅ Growth: "Hard work = building my abilities"</p>
+                            </div>
+                            <div className="mt-4 space-y-2 text-sm">
+                                <p className="p-3 bg-green-100 rounded font-semibold text-green-900">🎓 Every expert was once a beginner who didn't give up.</p>
+                                <p className="p-3 bg-emerald-100 rounded font-semibold text-emerald-900">🚀 Your effort today = your ability tomorrow</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    .hidden-content {
+                        max-height: 0;
+                        overflow: hidden;
+                        transition: max-height 0.3s ease-in-out;
+                    }
+                    .show-content {
+                        max-height: 500px;
+                    }
+                </style>
+
+                <script>
+                    function toggleCard(element) {
+                        const content = element.querySelector('.hidden-content');
+                        content.classList.toggle('show-content');
+                    }
+                </script>
+
+                <h3 class="text-2xl font-semibold text-gray-900 mb-4 mt-8">Key Concepts</h3>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>Fixed vs. Growth Mindset:</strong> Understand the two mindsets and how they affect your potential.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>Embracing Challenges:</strong> View challenges as opportunities to grow rather than threats.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>Learning from Failure:</strong> Use setbacks as stepping stones for growth.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>The Power of Effort:</strong> Effort is the path to mastery, not just a measure of ability.</span>
+                    </li>
+                </ul>
+
+                <h3 class="text-2xl font-semibold text-gray-900 mb-4 mt-8">Best For</h3>
+                <p class="text-gray-700 leading-relaxed">
+                    Perfect for students, athletes, entrepreneurs, and anyone seeking to unlock their full potential. It's especially valuable for parents and educators looking to cultivate growth mindsets in others.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-bold mb-4 text-gray-900">Test Your Knowledge</h2>
+            <p class="text-gray-700 mb-6">Think you understand the power of mindset? Take our quick quiz to see how much you've learned about growth vs. fixed mindset!</p>
+            <button onclick="openQuiz('mindset')" class="inline-flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition">📝 Start Quiz</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        if (!quizData) var quizData = {};
+        quizData['mindset'] = {
+            title: 'Mindset Quiz',
+            questions: [
+                { q: "What is the core difference between a growth mindset and a fixed mindset?", options: ["Growth mindset believes abilities can be developed; fixed mindset believes they're innate", "Fixed mindset is having confidence", "They are the same thing", "Growth mindset is only for athletes"], correct: 0 },
+                { q: "According to Dweck, how should we respond to challenges?", options: ["Avoid them to maintain confidence", "View them as opportunities to grow and develop", "Only accept easy challenges", "Ignore them"], correct: 1 },
+                { q: "How does praising intelligence versus praising effort affect children?", options: ["Both are equally good", "Praising intelligence encourages a fixed mindset; praising effort encourages a growth mindset", "Praising intelligence is always better", "Praise has no effect on mindset"], correct: 1 },
+                { q: "What did Dweck's research show about people's response to failure?", options: ["They should give up", "Those with a growth mindset learn from failure and improve", "Failure is permanent", "Talent matters more than learning from failure"], correct: 1 },
+                { q: "Which of these is an example of a growth mindset approach?", options: ["I can't do math", "I'm not a writer", "I'm struggling now, but I can learn through effort and practice", "Some people are just naturally smart"], correct: 2 }
+            ]
+        };
+
+        function openQuiz(bookId) {
+            if (!quizData[bookId]) return;
+            let modal = document.getElementById('quiz-modal-' + bookId);
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'quiz-modal-' + bookId;
+                modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+                modal.innerHTML = `
+                    <div class="bg-white rounded-lg max-w-2xl w-full max-h-96 overflow-y-auto">
+                        <div class="sticky top-0 bg-indigo-600 text-white p-4 flex justify-between items-center">
+                            <h2 class="text-xl font-bold">${quizData[bookId].title}</h2>
+                            <button onclick="closeQuiz('${bookId}')" class="text-2xl leading-none">&times;</button>
+                        </div>
+                        <div id="quiz-content-${bookId}" class="p-6"></div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                modal.addEventListener('click', (e) => { if (e.target === modal) closeQuiz(bookId); });
+            }
+            modal.style.display = 'flex';
+            currentQuestion[bookId] = 0;
+            selectedAnswers[bookId] = [];
+            showQuestion(bookId);
+        }
+
+        function closeQuiz(bookId) {
+            let modal = document.getElementById('quiz-modal-' + bookId);
+            if (modal) modal.style.display = 'none';
+        }
+
+        let currentQuestion = {};
+        let selectedAnswers = {};
+
+        function showQuestion(bookId) {
+            let quiz = quizData[bookId];
+            let idx = currentQuestion[bookId];
+            let content = document.getElementById('quiz-content-' + bookId);
+            if (idx >= quiz.questions.length) {
+                showResults(bookId);
+                return;
+            }
+            let q = quiz.questions[idx];
+            let optionsHtml = q.options.map((opt, i) => `
+                <button onclick="selectAnswer('${bookId}', ${i})" class="w-full text-left p-3 mb-2 border rounded-lg hover:bg-indigo-100 transition ${selectedAnswers[bookId] && selectedAnswers[bookId][idx] === i ? 'bg-indigo-300' : 'bg-gray-100'}">
+                    ${opt}
+                </button>
+            `).join('');
+            content.innerHTML = `
+                <div class="mb-6">
+                    <p class="text-sm text-gray-600 mb-2">Question ${idx + 1} of ${quiz.questions.length}</p>
+                    <h3 class="text-lg font-semibold mb-4">${q.q}</h3>
+                    <div>${optionsHtml}</div>
+                </div>
+                <div class="flex gap-3 justify-end">
+                    ${idx > 0 ? `<button onclick="previousQuestion('${bookId}')" class="px-4 py-2 border rounded-lg hover:bg-gray-100">Previous</button>` : ''}
+                    ${idx < quiz.questions.length - 1 ? `<button onclick="nextQuestion('${bookId}')" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Next</button>` : `<button onclick="submitQuiz('${bookId}')" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">Submit</button>`}
+                </div>
+            `;
+        }
+
+        function selectAnswer(bookId, idx) {
+            if (!selectedAnswers[bookId]) selectedAnswers[bookId] = [];
+            selectedAnswers[bookId][currentQuestion[bookId]] = idx;
+            showQuestion(bookId);
+        }
+
+        function nextQuestion(bookId) {
+            currentQuestion[bookId]++;
+            showQuestion(bookId);
+        }
+
+        function previousQuestion(bookId) {
+            if (currentQuestion[bookId] > 0) currentQuestion[bookId]--;
+            showQuestion(bookId);
+        }
+
+        function submitQuiz(bookId) {
+            currentQuestion[bookId] = quizData[bookId].questions.length;
+            showQuestion(bookId);
+        }
+
+        function showResults(bookId) {
+            let quiz = quizData[bookId];
+            let score = (selectedAnswers[bookId] || []).reduce((sum, ans, idx) => sum + (ans === quiz.questions[idx].correct ? 1 : 0), 0);
+            let content = document.getElementById('quiz-content-' + bookId);
+            content.innerHTML = `
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold mb-4">Quiz Complete!</h3>
+                    <p class="text-4xl font-bold text-indigo-600 mb-2">${score}/${quiz.questions.length}</p>
+                    <p class="text-gray-700 mb-6">${score === quiz.questions.length ? '🎉 Perfect! You mastered the concepts!' : score >= 3 ? '✅ Great job! You understand the core ideas.' : '📚 Good effort! Review the key concepts.'}</p>
+                    <button onclick="closeQuiz('${bookId}')" class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Close</button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

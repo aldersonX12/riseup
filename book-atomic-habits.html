@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomic Habits - James Clear | RiseUp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@1,400..700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Reader-focused styles */
+        .book-reader { max-width: 72ch; margin: 0 auto; font-size: 1.06rem; line-height: 1.8; color: #1f2937; }
+        .book-article { padding: 1.25rem; border-radius: 12px; background: white; box-shadow: 0 8px 22px rgba(15,23,42,0.06); }
+        .summary p { margin-bottom: 1rem; }
+        .reader-card { border-radius: 14px; transition: transform .25s ease, box-shadow .25s ease; }
+        .reader-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15,23,42,0.08); }
+        .hidden-content { max-height: 0; overflow: hidden; transition: max-height 0.45s ease, padding 0.25s ease; }
+        .show-content { max-height: 1200px; }
+        /* Card polish: smooth lift on hover for summary cards */
+        .bg-gradient-to-br.rounded-lg { transition: transform .25s ease, box-shadow .25s ease; border-radius: 14px; }
+        .bg-gradient-to-br.rounded-lg:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15,23,42,0.08); }
+        .mobile-menu-animated { max-height: 0; overflow: hidden; transition: max-height 350ms ease, opacity 250ms ease; opacity: 0; }
+        .mobile-menu-animated.open { max-height: 40rem; opacity: 1; }
+    </style>
+    </head>
+    <body class="bg-gray-50 text-gray-800">
+    <header class="bg-white shadow-md sticky top-0 z-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-bold text-teal-700">
+                <span class="inline-block transform rotate-6 text-yellow-500">🔥</span> RiseUp
+            </a>
+            
+            <div class="flex items-center space-x-6">
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html#featured" class="text-gray-600 hover:text-teal-600 transition duration-300 font-medium">Featured</a>
+                    <a href="index.html#quotes" class="text-gray-600 hover:text-teal-600 transition duration-300 font-medium">Quotes</a>
+                    <a href="index.html#contact" class="text-white bg-teal-600 px-4 py-2 rounded-lg hover:bg-teal-700 transition duration-300">Back Home</a>
+                </nav>
+                
+            </div>
+            
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-teal-600 focus:outline-none" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        
+        <nav id="mobile-menu" class="mobile-menu-animated md:hidden pb-4 pt-2 border-t border-gray-100 bg-white">
+            <div class="space-y-1 px-4 py-3">
+                <a href="index.html" class="block rounded-lg px-3 py-2 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition duration-150">Home</a>
+                <a href="index.html#featured" class="block rounded-lg px-3 py-2 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition duration-150">Featured</a>
+                <a href="index.html#quotes" class="block rounded-lg px-3 py-2 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition duration-150">Quotes</a>
+                
+            </div>
+        </nav>
+    </header>
+
+    <section class="py-12 sm:py-20 bg-gradient-to-br from-indigo-50 to-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="md:col-span-1">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=400&fit=crop" alt="Atomic Habits" class="rounded-2xl shadow-xl w-full">
+                    <div class="mt-6 space-y-3">
+                        <a href="#" class="block w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold text-center hover:bg-indigo-700 transition">Get Your Copy</a>
+                        <button class="w-full bg-white border-2 border-teal-600 text-teal-600 py-3 rounded-lg font-semibold hover:bg-teal-50 transition">Add to Wishlist</button>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h1 class="text-5xl font-bold text-gray-900 mb-2">Atomic Habits</h1>
+                    <p class="text-2xl text-indigo-600 font-semibold mb-4">James Clear</p>
+                    
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="flex text-yellow-400">★★★★★</div>
+                        <span class="text-gray-600">(3,542 reviews)</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-8 p-4 bg-white rounded-lg border border-indigo-100">
+                        <div>
+                            <p class="text-gray-600 text-sm">Published</p>
+                            <p class="font-semibold text-gray-900">October 2018</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Pages</p>
+                            <p class="font-semibold text-gray-900">320</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Language</p>
+                            <p class="font-semibold text-gray-900">English</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Category</p>
+                            <p class="font-semibold text-gray-900">Self-Help</p>
+                        </div>
+                    </div>
+
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Discover how tiny changes can lead to remarkable results. This bestselling book reveals the power of small habits and how they compound over time to create extraordinary achievements.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 book-article book-reader">
+                <h3 class="text-2xl font-semibold text-gray-900 mb-4">Summary</h3>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    <span class="font-semibold">Atomic Habits</span> by James Clear explores how tiny changes can lead to remarkable results. The book introduces the concept of habit stacking, habit tracking, and environmental design to help readers build better habits and break negative ones.
+                </p>
+
+                <!-- Interactive Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- Card 1: The 1% Rule -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-lg border-2 border-indigo-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-indigo-500 to-blue-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                📈 The Power of 1% Better
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <p className="text-gray-700 mb-3 font-semibold text-indigo-700">1% improvement every day = extraordinary results:</p>
+                            <div className="p-4 bg-gray-100 rounded-lg text-center mb-4">
+                                <p className="text-3xl font-bold text-indigo-600">1.01^365 = 37.78x</p>
+                                <p className="text-sm text-gray-700">After 1 year of daily improvement!</p>
+                            </div>
+                            <div className="space-y-2 text-sm text-gray-700">
+                                <p>✓ You don't need massive change</p>
+                                <p>✓ Small, consistent improvements compound</p>
+                                <p>✓ Focus on getting 1% better at what matters</p>
+                            </div>
+                            <p className="mt-4 p-3 bg-indigo-100 rounded text-indigo-900 font-semibold text-sm">🚀 Time magnifies small improvements!</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Habit Stacking -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border-2 border-green-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-green-500 to-emerald-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                🔗 Habit Stacking
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <p className="text-gray-700 mb-4 font-semibold text-green-700">Attach new habits to existing routines:</p>
+                            <div className="space-y-3 text-sm">
+                                <p className="p-3 bg-yellow-100 rounded text-gray-700"><span className="font-bold">Formula:</span> After [CURRENT HABIT], I will [NEW HABIT]</p>
+                                <p className="p-3 bg-green-100 rounded text-gray-700"><span className="font-bold">Example:</span> After I pour my morning coffee, I will meditate for 5 minutes</p>
+                                <p className="p-3 bg-blue-100 rounded text-gray-700"><span className="font-bold">Why it works:</span> You already do the first thing automatically, so the new habit piggybacks on it</p>
+                            </div>
+                            <p className="mt-4 p-3 bg-green-100 rounded text-green-900 font-semibold text-sm">⛓️ Link new behaviors to anchor habits!</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Environmental Design -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-purple-500 to-pink-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                🎨 Shape Your Environment
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <p className="text-gray-700 mb-4 font-semibold text-purple-700">Make good habits OBVIOUS, bad habits INVISIBLE:</p>
+                            <div className="space-y-3 text-sm text-gray-700">
+                                <div className="p-3 bg-green-100 rounded">
+                                    <p className="font-bold text-green-900">✅ Want to exercise?</p>
+                                    <p>Put gym clothes on your bed at night</p>
+                                </div>
+                                <div className="p-3 bg-green-100 rounded">
+                                    <p className="font-bold text-green-900">✅ Want to eat healthy?</p>
+                                    <p>Remove junk food from your home</p>
+                                </div>
+                                <div className="p-3 bg-green-100 rounded">
+                                    <p className="font-bold text-green-900">✅ Want to read more?</p>
+                                    <p>Put a book on your chair, not in a closet</p>
+                                </div>
+                            </div>
+                            <p className="mt-4 p-3 bg-purple-100 rounded text-purple-900 font-semibold text-sm">🏠 Your environment shapes your habits more than willpower!</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Identity-Based Habits -->
+                    <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-lg border-2 border-red-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-red-500 to-orange-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                🪞 Identity-Based Habits
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <p className="text-gray-700 mb-4 font-semibold text-red-700">Stop chasing outcomes. Become the PERSON:</p>
+                            <div className="space-y-3 text-sm">
+                                <div className="p-3 bg-red-100 rounded text-gray-700">
+                                    <p className="font-bold">❌ Outcome: "I want to run a marathon"</p>
+                                    <p className="text-xs">You run when motivated</p>
+                                </div>
+                                <div className="p-3 bg-green-100 rounded text-gray-700">
+                                    <p className="font-bold">✅ Identity: "I am a runner"</p>
+                                    <p className="text-xs">You run because that's who you are</p>
+                                </div>
+                            </div>
+                            <p className="mt-4 p-3 bg-orange-100 rounded text-orange-900 font-semibold text-sm">🎭 Habits stick when they match your identity!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    .hidden-content {
+                        max-height: 0;
+                        overflow: hidden;
+                        transition: max-height 0.3s ease-in-out;
+                    }
+                    .show-content {
+                        max-height: 500px;
+                    }
+                </style>
+
+                <script>
+                    function toggleCard(element) {
+                        const content = element.querySelector('.hidden-content');
+                        content.classList.toggle('show-content');
+                    }
+                </script>
+
+                <h3 class="text-2xl font-semibold text-gray-900 mb-4 mt-8">Key Takeaways</h3>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>The 1% Rule:</strong> Small improvements compound into remarkable results. Focus on getting 1% better each day.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>Habit Stacking:</strong> Link new habits to existing ones to make them easier to implement.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>Environmental Design:</strong> Shape your environment to make good habits obvious and bad habits difficult.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>Identity-Based Habits:</strong> Focus on becoming the person you want to be rather than achieving specific outcomes.</span>
+                    </li>
+                </ul>
+
+                <h3 class="text-2xl font-semibold text-gray-900 mb-4 mt-8">Best For</h3>
+                <p class="text-gray-700 leading-relaxed">
+                    Perfect for anyone looking to build better habits, improve productivity, or make lasting lifestyle changes. It's especially valuable for those who feel overwhelmed by the idea of big transformations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-bold mb-4 text-gray-900">Test Your Knowledge</h2>
+            <p class="text-gray-700 mb-6">Ready to master atomic habits? Take our quick quiz to test what you've learned.</p>
+            <button onclick="openQuiz('atomic-habits')" class="inline-flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+                📝 Start Quiz
+            </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Quiz modal and logic
+        const quizData = {
+          'atomic-habits': {
+            title: 'Atomic Habits Quiz',
+            questions: [
+              {
+                q: 'What does James Clear say is the power of tiny changes?',
+                options: ['Small changes accumulate to big results', 'One big change is better', 'Changes take years to matter', 'Consistency doesn\'t matter'],
+                correct: 0
+              },
+              {
+                q: 'What is the "1% better" concept about?',
+                options: ['Making one large change', 'Improving by 1% each day compounds over time', 'Changing everything at once', 'Perfection in one area'],
+                correct: 1
+              },
+              {
+                q: 'What should habits be focused on according to Clear?',
+                options: ['Results', 'Identity and systems', 'Goals only', 'Motivation'],
+                correct: 1
+              },
+              {
+                q: 'What is habit stacking?',
+                options: ['Doing many habits at once', 'Attaching a new habit to an existing routine', 'Skipping habits', 'Ignoring bad habits'],
+                correct: 1
+              },
+              {
+                q: 'What is the Habit Loop in Atomic Habits?',
+                options: ['Cue, Routine, Reward', 'Cue, Craving, Response, Reward', 'Start, Middle, End', 'Plan, Execute, Evaluate'],
+                correct: 1
+              }
+            ]
+          }
+        };
+
+        let currentQuiz = null;
+        let currentQuestion = 0;
+        let score = 0;
+
+        function openQuiz(bookId) {
+          currentQuiz = quizData[bookId];
+          currentQuestion = 0;
+          score = 0;
+          showQuestion();
+          document.getElementById('quiz-modal').style.display = 'flex';
+        }
+
+        function closeQuiz() {
+          document.getElementById('quiz-modal').style.display = 'none';
+        }
+
+        function showQuestion() {
+          if (!currentQuiz) return;
+          if (currentQuestion >= currentQuiz.questions.length) {
+            showResults();
+            return;
+          }
+          const q = currentQuiz.questions[currentQuestion];
+          document.getElementById('quiz-progress').textContent = `Question ${currentQuestion + 1} of ${currentQuiz.questions.length}`;
+          document.getElementById('quiz-question').textContent = q.q;
+          const optionsHtml = q.options.map((opt, i) => `
+            <button onclick="selectAnswer(${i})" class="block w-full text-left p-3 mb-2 bg-white border-2 border-gray-300 rounded-lg hover:border-teal-600 hover:bg-teal-50 transition">
+              ${opt}
+            </button>
+          `).join('');
+          document.getElementById('quiz-options').innerHTML = optionsHtml;
+        }
+
+        function selectAnswer(idx) {
+          if (!currentQuiz) return;
+          const correct = currentQuiz.questions[currentQuestion].correct;
+          if (idx === correct) score++;
+          currentQuestion++;
+          showQuestion();
+        }
+
+        function showResults() {
+          const percentage = Math.round((score / currentQuiz.questions.length) * 100);
+          const resultText = percentage >= 80 ? '🎉 Excellent!' : percentage >= 60 ? '👍 Good!' : '💪 Keep learning!';
+          document.getElementById('quiz-content').innerHTML = `
+            <div class="text-center">
+              <h2 class="text-3xl font-bold mb-4">${resultText}</h2>
+              <p class="text-2xl mb-6">You scored <strong>${score}/${currentQuiz.questions.length}</strong> (${percentage}%)</p>
+              <button onclick="closeQuiz()" class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">Close</button>
+            </div>
+          `;
+        }
+
+        // Create quiz modal if it doesn't exist
+        if (!document.getElementById('quiz-modal')) {
+          const modal = document.createElement('div');
+          modal.id = 'quiz-modal';
+          modal.className = 'fixed inset-0 bg-black/50 flex items-center justify-center hidden z-50';
+          modal.onclick = (e) => { if (e.target === modal) closeQuiz(); };
+          modal.innerHTML = `
+            <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full mx-4 p-8">
+              <div class="flex justify-between items-center mb-6">
+                <h2 id="quiz-title" class="text-2xl font-bold">Quiz</h2>
+                <button onclick="closeQuiz()" class="text-2xl text-gray-500 hover:text-gray-700">&times;</button>
+              </div>
+              <div id="quiz-progress" class="text-sm text-gray-600 mb-4"></div>
+              <div id="quiz-content">
+                <p id="quiz-question" class="text-xl font-semibold mb-6"></p>
+                <div id="quiz-options"></div>
+              </div>
+            </div>
+          `;
+          document.body.appendChild(modal);
+        }
+    </script>
+</body>
+</html>

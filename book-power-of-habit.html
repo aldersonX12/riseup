@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Power of Habit - Charles Duhigg | RiseUp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@1,400..700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Reader-focused styles */
+        .book-reader { max-width: 72ch; margin: 0 auto; font-size: 1.06rem; line-height: 1.8; color: #1f2937; }
+        .book-article { padding: 1.25rem; border-radius: 12px; background: white; box-shadow: 0 8px 22px rgba(15,23,42,0.06); }
+        .summary p { margin-bottom: 1rem; }
+        .reader-card { border-radius: 14px; transition: transform .25s ease, box-shadow .25s ease; }
+        .reader-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15,23,42,0.08); }
+        .hidden-content { max-height: 0; overflow: hidden; transition: max-height 0.45s ease, padding 0.25s ease; }
+        .show-content { max-height: 1200px; }
+        /* Card polish: smooth lift on hover for summary cards */
+        .bg-gradient-to-br.rounded-lg { transition: transform .25s ease, box-shadow .25s ease; border-radius: 14px; }
+        .bg-gradient-to-br.rounded-lg:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15,23,42,0.08); }
+        .quote-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .mobile-menu-animated { max-height: 0; overflow: hidden; transition: max-height 350ms ease, opacity 250ms ease; opacity: 0; }
+        .mobile-menu-animated.open { max-height: 40rem; opacity: 1; }
+    </style>
+    </head>
+    <body class="bg-gray-50 text-gray-800">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-bold text-teal-700">
+                <span class="inline-block transform rotate-6 text-yellow-500">🔥</span> RiseUp
+            </a>
+            
+            <div class="flex items-center space-x-6">
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html#featured" class="text-gray-600 hover:text-teal-600 transition duration-300 font-medium">Featured</a>
+                    <a href="index.html#quotes" class="text-gray-600 hover:text-teal-600 transition duration-300 font-medium">Quotes</a>
+                    <a href="index.html#contact" class="text-white bg-teal-600 px-4 py-2 rounded-lg hover:bg-teal-700 transition duration-300">Back Home</a>
+                </nav>
+                
+            </div>
+            
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-teal-600 focus:outline-none" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        
+        <nav id="mobile-menu" class="mobile-menu-animated md:hidden pb-4 pt-2 border-t border-gray-100 bg-white">
+            <div class="space-y-1 px-4 py-3">
+                <a href="index.html" class="block rounded-lg px-3 py-2 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition duration-150">Home</a>
+                <a href="index.html#featured" class="block rounded-lg px-3 py-2 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition duration-150">Featured</a>
+                <a href="index.html#quotes" class="block rounded-lg px-3 py-2 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition duration-150">Quotes</a>
+                
+            </div>
+        </nav>
+    </header>
+
+    <!-- Book Detail Section -->
+    <section class="py-12 sm:py-20 bg-gradient-to-br from-indigo-50 to-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Book Cover -->
+                <div class="md:col-span-1">
+                    <img src="https://th.bing.com/th/id/R.30fd65d35e42a3353a24389c92e6c1ff?rik=ma0Qp06jziXqgg&pid=ImgRaw&r=0" alt="The Power of Habit" class="rounded-2xl shadow-xl w-full">
+                    <div class="mt-6 space-y-3">
+                        <a href="#" class="block w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold text-center hover:bg-indigo-700 transition">Get Your Copy</a>
+                        <button class="w-full bg-white border-2 border-teal-600 text-teal-600 py-3 rounded-lg font-semibold hover:bg-teal-50 transition">Add to Wishlist</button>
+                    </div>
+                </div>
+
+                <!-- Book Info -->
+                <div class="md:col-span-2">
+                    <h1 class="text-5xl font-bold text-gray-900 mb-2">The Power of Habit</h1>
+                    <p class="text-2xl text-indigo-600 font-semibold mb-4">Charles Duhigg</p>
+                    
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="flex text-yellow-400">★★★★★</div>
+                        <span class="text-gray-600">(2,487 reviews)</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-8 p-4 bg-white rounded-lg border border-indigo-100">
+                        <div>
+                            <p class="text-gray-600 text-sm">Published</p>
+                            <p class="font-semibold text-gray-900">February 2012</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Pages</p>
+                            <p class="font-semibold text-gray-900">320</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Language</p>
+                            <p class="font-semibold text-gray-900">English</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-sm">Category</p>
+                            <p class="font-semibold text-gray-900">Self-Help</p>
+                        </div>
+                    </div>
+
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Discover the groundbreaking science of how habits work and how to change them. This compelling book reveals how understanding the structure of habits can transform your personal and professional life.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tabs Section -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 book-article book-reader">
+                <h3 class="text-2xl font-semibold text-gray-900 mb-4">Summary</h3>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    In <span class="font-semibold">The Power of Habit</span>, Charles Duhigg explores the fascinating science of habit formation and change. Through compelling stories and research, he reveals how habits work, why we have them, and most importantly, how to change them.
+                </p>
+
+                <!-- Interactive Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- Card 1: The Habit Loop -->
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-blue-500 to-indigo-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                🔄 The Habit Loop
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <p className="text-gray-700 mb-4 font-semibold text-indigo-700">Every habit has 3 parts (understand this = change habits):</p>
+                            <div className="space-y-3 text-sm">
+                                <div className="p-3 bg-red-100 rounded border-l-4 border-red-500">
+                                    <p className="font-bold text-red-900">1️⃣ CUE (Trigger)</p>
+                                    <p className="text-gray-700">The signal that starts the habit (time, place, emotion, person)</p>
+                                </div>
+                                <div className="p-3 bg-yellow-100 rounded border-l-4 border-yellow-500">
+                                    <p className="font-bold text-yellow-900">2️⃣ ROUTINE (Behavior)</p>
+                                    <p className="text-gray-700">The habit itself (what you do automatically)</p>
+                                </div>
+                                <div className="p-3 bg-green-100 rounded border-l-4 border-green-500">
+                                    <p className="font-bold text-green-900">3️⃣ REWARD (Satisfaction)</p>
+                                    <p className="text-gray-700">The benefit you get (dopamine hit, relief, pleasure)</p>
+                                </div>
+                            </div>
+                            <p className="mt-4 p-3 bg-blue-100 rounded text-blue-900 font-semibold text-sm">💡 Know your loop = change your life!</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: The Power of Belief -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-purple-500 to-pink-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                🎯 Belief is Everything
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <p className="text-gray-700 mb-4 font-semibold text-purple-700">To change a habit, you must first believe change is POSSIBLE:</p>
+                            <div className="space-y-3 text-sm text-gray-700">
+                                <div className="p-3 bg-red-100 rounded">
+                                    <p className="font-bold text-red-900">❌ "I can't change this habit"</p>
+                                    <p>→ You won't</p>
+                                </div>
+                                <div className="p-3 bg-green-100 rounded">
+                                    <p className="font-bold text-green-900">✅ "I can change this"</p>
+                                    <p>→ You will find the way</p>
+                                </div>
+                            </div>
+                            <p className="mt-4 p-3 bg-purple-100 rounded text-purple-900 font-semibold text-sm">🧠 Your belief shapes your reality!</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Small Wins -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border-2 border-green-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-green-500 to-emerald-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                ✨ Small Wins = Big Momentum
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <p className="text-gray-700 mb-4 font-semibold text-green-700">One small change compounds into massive results:</p>
+                            <div className="space-y-2 text-sm">
+                                <p className="p-2 bg-yellow-100 rounded text-gray-700">🎯 Don't try to change EVERYTHING</p>
+                                <p className="p-2 bg-green-100 rounded text-gray-700">🎯 Start with ONE small win</p>
+                                <p className="p-2 bg-emerald-100 rounded text-gray-700">🎯 Build momentum from that success</p>
+                                <p className="p-2 bg-blue-100 rounded text-gray-700">🎯 Small wins create BIG cultural shifts</p>
+                            </div>
+                            <p className="mt-4 p-3 bg-green-100 rounded text-green-900 font-semibold text-sm">📈 Compound interest applies to habits too!</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Organizational Habits -->
+                    <div class="bg-gradient-to-br from-orange-50 to-red-50 rounded-lg border-2 border-orange-200 overflow-hidden hover:shadow-lg transition cursor-pointer" onclick="toggleCard(this)">
+                        <div class="p-6 bg-gradient-to-r from-orange-500 to-red-500 text-white">
+                            <h3 class="text-xl font-bold flex items-center gap-2">
+                                🏢 Companies Have Habits Too
+                            </h3>
+                        </div>
+                        <div class="p-6 hidden-content">
+                            <p className="text-gray-700 mb-4 font-semibold text-orange-700">Organizations are just people with patterns:</p>
+                            <div className="space-y-3 text-sm text-gray-700">
+                                <p>🏪 Starbucks trains employees on customer habits</p>
+                                <p>🏥 Hospitals redesign routines to reduce medical errors</p>
+                                <p>📱 Companies engineer apps with habit-forming loops</p>
+                            </div>
+                            <p className="mt-4 p-3 bg-orange-100 rounded text-orange-900 font-semibold text-sm">💡 Understand habits = understand how things really change</p>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    .hidden-content {
+                        max-height: 0;
+                        overflow: hidden;
+                        transition: max-height 0.3s ease-in-out;
+                    }
+                    .show-content {
+                        max-height: 500px;
+                    }
+                </style>
+
+                <script>
+                    function toggleCard(element) {
+                        const content = element.querySelector('.hidden-content');
+                        content.classList.toggle('show-content');
+                    }
+                </script>
+
+                <h3 class="text-2xl font-semibold text-gray-900 mb-4 mt-8">Key Takeaways</h3>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>The Habit Loop:</strong> Every habit consists of a cue, routine, and reward. Understanding this loop is the first step to changing habits.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>Belief is Essential:</strong> To change a habit, you must believe change is possible. This belief is crucial for long-term transformation.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>Small Wins Matter:</strong> Small changes can lead to big results. Start with small wins to build momentum.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-indigo-600 font-bold text-xl">✓</span>
+                        <span class="text-gray-700"><strong>Organizational Habits:</strong> Companies, just like individuals, have habits that can be changed for better performance.</span>
+                    </li>
+                </ul>
+
+                <h3 class="text-2xl font-semibold text-gray-900 mb-4 mt-8">Best For</h3>
+                <p class="text-gray-700 leading-relaxed">
+                    This book is perfect for anyone looking to break bad habits, build good ones, or understand how their daily routines shape their life. It's equally valuable for business leaders seeking to improve organizational culture and personal development enthusiasts.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-bold mb-4 text-gray-900">Test Your Knowledge</h2>
+            <p class="text-gray-700 mb-6">Think you understand the habit loop? Take our quick quiz to reinforce what you've learned.</p>
+            <button onclick="openQuiz('power-of-habit')" class="inline-flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+                📝 Start Quiz
+            </button>
+        </div>
+    </section>
+
+    <!-- Do It Today section removed per request -->
+
+    <!-- Similar Books Section -->
+    <section class="py-16 sm:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">You Might Also Like</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <a href="book-atomic-habits.html" class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition border border-indigo-100 hover:border-indigo-400">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=400&fit=crop" alt="Atomic Habits" class="rounded-lg mb-4 h-48 w-full object-cover group-hover:scale-110 transition duration-300">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">Atomic Habits</h3>
+                    <p class="text-gray-600">James Clear</p>
+                </a>
+                <a href="book-mindset.html" class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition border border-indigo-100 hover:border-indigo-400">
+                    <img src="https://cf.shopee.ph/file/sg-11134201-22100-cm8rloo1ulivb7" alt="Mindset" class="rounded-lg mb-4 h-48 w-full object-cover group-hover:scale-110 transition duration-300">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">Mindset</h3>
+                    <p class="text-gray-600">Carol S. Dweck</p>
+                </a>
+                <a href="book-rich-dad-poor-dad.html" class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition border border-indigo-100 hover:border-indigo-400">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=300&h=400&fit=crop" alt="Rich Dad Poor Dad" class="rounded-lg mb-4 h-48 w-full object-cover group-hover:scale-110 transition duration-300">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">Rich Dad Poor Dad</h3>
+                    <p class="text-gray-600">Robert T. Kiyosaki</p>
+                </a>
+                <a href="book-7-habits.html" class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition border border-indigo-100 hover:border-indigo-400">
+                    <img src="https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=300&h=400&fit=crop" alt="The 7 Habits" class="rounded-lg mb-4 h-48 w-full object-cover group-hover:scale-110 transition duration-300">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">The 7 Habits</h3>
+                    <p class="text-gray-600">Stephen Covey</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Quiz modal and logic
+        const quizData = {
+          'power-of-habit': {
+            title: 'The Power of Habit Quiz',
+            questions: [
+              {
+                q: 'What are the three components of the habit loop?',
+                options: ['Cue, routine, reward', 'Cue, habit, result', 'Action, routine, outcome', 'Trigger, response, benefit'],
+                correct: 0
+              },
+              {
+                q: 'According to Duhigg, what is essential to change a habit?',
+                options: ['Money', 'Belief that change is possible', 'A gym membership', 'Strong willpower only'],
+                correct: 1
+              },
+              {
+                q: 'What are "small wins" used for in habit change?',
+                options: ['Avoiding big changes', 'Building momentum for transformation', 'Wasting time', 'Making excuses'],
+                correct: 1
+              },
+              {
+                q: 'Can organizations have habits?',
+                options: ['No, only individuals', 'Yes, companies have organizational habits', 'Only large corporations', 'Only families'],
+                correct: 1
+              },
+              {
+                q: 'Which example from the book shows habit change in a major company?',
+                options: ['Netflix', 'Procter & Gamble', 'Apple', 'Amazon'],
+                correct: 1
+              }
+            ]
+          }
+        };
+
+        let currentQuiz = null;
+        let currentQuestion = 0;
+        let score = 0;
+
+        function openQuiz(bookId) {
+          currentQuiz = quizData[bookId];
+          currentQuestion = 0;
+          score = 0;
+          showQuestion();
+          document.getElementById('quiz-modal').style.display = 'flex';
+        }
+
+        function closeQuiz() {
+          document.getElementById('quiz-modal').style.display = 'none';
+        }
+
+        function showQuestion() {
+          if (!currentQuiz) return;
+          if (currentQuestion >= currentQuiz.questions.length) {
+            showResults();
+            return;
+          }
+          const q = currentQuiz.questions[currentQuestion];
+          document.getElementById('quiz-progress').textContent = `Question ${currentQuestion + 1} of ${currentQuiz.questions.length}`;
+          document.getElementById('quiz-question').textContent = q.q;
+          const optionsHtml = q.options.map((opt, i) => `
+            <button onclick="selectAnswer(${i})" class="block w-full text-left p-3 mb-2 bg-white border-2 border-gray-300 rounded-lg hover:border-teal-600 hover:bg-teal-50 transition">
+              ${opt}
+            </button>
+          `).join('');
+          document.getElementById('quiz-options').innerHTML = optionsHtml;
+        }
+
+        function selectAnswer(idx) {
+          if (!currentQuiz) return;
+          const correct = currentQuiz.questions[currentQuestion].correct;
+          if (idx === correct) score++;
+          currentQuestion++;
+          showQuestion();
+        }
+
+        function showResults() {
+          const percentage = Math.round((score / currentQuiz.questions.length) * 100);
+          const resultText = percentage >= 80 ? '🎉 Excellent!' : percentage >= 60 ? '👍 Good!' : '💪 Keep learning!';
+          document.getElementById('quiz-content').innerHTML = `
+            <div class="text-center">
+              <h2 class="text-3xl font-bold mb-4">${resultText}</h2>
+              <p class="text-2xl mb-6">You scored <strong>${score}/${currentQuiz.questions.length}</strong> (${percentage}%)</p>
+              <button onclick="closeQuiz()" class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">Close</button>
+            </div>
+          `;
+        }
+
+        // Create quiz modal if it doesn't exist
+        if (!document.getElementById('quiz-modal')) {
+          const modal = document.createElement('div');
+          modal.id = 'quiz-modal';
+          modal.className = 'fixed inset-0 bg-black/50 flex items-center justify-center hidden z-50';
+          modal.onclick = (e) => { if (e.target === modal) closeQuiz(); };
+          modal.innerHTML = `
+            <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full mx-4 p-8">
+              <div class="flex justify-between items-center mb-6">
+                <h2 id="quiz-title" class="text-2xl font-bold">Quiz</h2>
+                <button onclick="closeQuiz()" class="text-2xl text-gray-500 hover:text-gray-700">&times;</button>
+              </div>
+              <div id="quiz-progress" class="text-sm text-gray-600 mb-4"></div>
+              <div id="quiz-content">
+                <p id="quiz-question" class="text-xl font-semibold mb-6"></p>
+                <div id="quiz-options"></div>
+              </div>
+            </div>
+          `;
+          document.body.appendChild(modal);
+        }
+    </script>
+</body>
+</html>

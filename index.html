@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RiseUP</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Use Inter font family for body and Playfair Display for quotes -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@1,400..700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .quote-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .tall-section {
+            /* Reduced to bring quotes up closer to the hero */
+            min-height: 40vh;
+        }
+        /* Smooth color transitions for theme changes */
+        :root { --trans: background-color .28s ease, color .28s ease, border-color .28s ease, box-shadow .28s ease; }
+        * { transition: var(--trans); }
+        /* CSS for smooth fade transition for quotes */
+        #quote-text, #quote-author {
+            transition: opacity 0.5s ease-in-out;
+        }
+        /* Quotes: smooth, readable, glassy card */
+        .quote-card {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.25rem 2.5rem;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(245,255,250,0.88));
+            box-shadow: 0 18px 40px rgba(15,23,42,0.06);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            transition: transform .28s ease, box-shadow .28s ease, background .28s ease;
+        }
+        .quote-card:hover { transform: translateY(-6px); box-shadow: 0 28px 64px rgba(15,23,42,0.10); }
+
+        #quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.75rem, 3.8vw, 3.5rem);
+            line-height: 1.08;
+            color: #064e3b; /* deep teal */
+            margin: 0 0 0.5rem 0;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity .45s ease, transform .45s ease;
+        }
+        #quote-text.show { opacity: 1; transform: none; }
+
+        /* Make author follow the same fade pattern as the quote text */
+        #quote-author {
+            color: #0f766e;
+            font-weight: 600;
+            margin-top: .25rem;
+            opacity: 0;
+            transition: opacity .45s ease;
+        }
+        #quote-author.show { opacity: .95; }
+
+        /* Compact action buttons */
+        .quote-actions button { border-radius: 9999px; padding: .5rem .75rem; }
+        .quote-actions .btn-primary { background:#0d9488; color:white; }
+        .quote-actions .btn-secondary { background: white; color:#064e3b; border:1px solid rgba(6,78,59,0.06); }
+        
+        /* Custom styles for the new dramatic Hero Section */
+        .hero-background {
+            /* Using a dark placeholder image to simulate the open book/heart shape */
+            background-image: url('https://placehold.co/1920x800/1a1a1a/ffffff?text=Open+Book+Heart');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            /* Gradient overlay for dramatic darkness and improved readability of the white text */
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.8) 100%);
+            z-index: 0;
+        }
+
+        /* Mobile menu slide-down using max-height */
+        .mobile-menu-animated { max-height: 0; overflow: hidden; transition: max-height 350ms ease, opacity 250ms ease; opacity: 0; }
+        .mobile-menu-animated.open { max-height: 40rem; opacity: 1; }
+
+        /* Motivation Hub animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(20,184,166,0.35); }
+            50% { box-shadow: 0 0 40px rgba(20,184,166,0.55); }
+        }
+
+        @keyframes bounce-number {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .motivation-card {
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .streak-counter {
+            animation: bounce-number 2s infinite;
+        }
+
+        .badge-unlocked {
+            animation: pulse-glow 2s infinite;
+            opacity: 1 !important;
+        }
+
+        .challenge-completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        /* Navbar polish */
+        header {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+        }
+
+        header h1 {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            letter-spacing: -0.02em;
+        }
+
+        /* Desktop nav links */
+        nav a {
+            position: relative;
+            padding: 0.35rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        nav a:hover {
+            background: rgba(13,148,136,0.06);
+            color: #0d9488;
+        }
+
+        /* subtle underline animation */
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -8px;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg,#14b8a6,#0d9488);
+            border-radius: 2px;
+            transition: width 240ms ease;
+            opacity: 0.95;
+        }
+
+        nav a:hover::after { width: 60%; }
+        nav a.active, nav a:focus { color: #0d9488; font-weight: 600; }
+
+        /* Mobile menu improvements */
+        #mobile-menu { box-shadow: 0 12px 30px rgba(2,6,23,0.08); }
+        #mobile-menu a { border-radius: 0.6rem; }
+
+        /* Logo tweak */
+        .site-logo-badge { transform: rotate(6deg); display:inline-block; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-teal-700">
+                <span class="inline-block transform rotate-6 text-yellow-500">🔥</span> RiseUp
+            </h1>
+            
+            <div class="flex items-center space-x-6">
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#featured" class="text-gray-600 hover:text-teal-600 transition duration-300 font-medium">Motivation Library</a>
+                    <a href="#quotes" class="text-gray-600 hover:text-teal-600 transition duration-300 font-medium">Quotes</a>
+                    <a href="#contact" class="text-white bg-teal-600 px-4 py-2 rounded-lg hover:bg-teal-700 transition duration-300">Start Reading</a>
+                </nav>
+                
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-teal-600 focus:outline-none" aria-expanded="false" aria-controls="mobile-menu">
+                <!-- Simple hamburger icon (using SVG) -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Content (Hidden by default on all screens, only toggled visible on mobile) -->
+        <nav id="mobile-menu" class="mobile-menu-animated md:hidden pb-4 pt-2 border-t border-gray-100 bg-white">
+            <div class="space-y-1 px-4 py-3">
+                <a href="#featured" class="block rounded-lg px-3 py-2 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition duration-150">Motivation Library</a>
+                <a href="#quotes" class="block rounded-lg px-3 py-2 text-base font-medium text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition duration-150">Quotes</a>
+                <a href="#contact" class="block rounded-lg px-3 py-2 text-base font-medium bg-teal-600 text-white hover:bg-teal-700 mt-2 transition duration-150">Start Reading</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-background text-white py-12 sm:py-16 lg:py-20 flex items-center justify-center relative">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <!-- Tagline -->
+            <span class="inline-block bg-teal-900/70 text-teal-200 text-sm font-semibold px-4 py-2 rounded-full mb-6 border border-teal-400/30 shadow-xl backdrop-blur-sm">
+                ✨ Transform Your Life Through Reading
+            </span>
+            <h2 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold mb-4 leading-tight drop-shadow-lg text-teal-100">
+                Unlock Your Full Potential
+            </h2>
+            <p class="text-lg sm:text-xl mb-10 opacity-90 max-w-4xl mx-auto drop-shadow-md">
+                Discover curated motivational books, inspiring quotes, and transformative articles that will help you build the mindset of success.
+            </p>
+            
+            <!-- Dual CTAs -->
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#list" class="bg-teal-600 text-white font-bold text-lg px-8 py-3 rounded-xl shadow-xl hover:bg-teal-700 transition duration-300 transform hover:scale-105 inline-block">
+                        Explore Books
+                    </a>
+                    <a href="#quotes" class="bg-white text-teal-700 border-2 border-white/10 font-bold text-lg px-8 py-3 rounded-xl shadow-sm hover:shadow-md transition duration-300 transform hover:scale-102 inline-block">
+                        Read Daily Quotes
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inspirational Quotes Section (Styled for 100% photo look) -->
+    <section id="quotes" class="py-16 sm:py-24 tall-section bg-gray-100 flex items-center justify-center">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-5xl">
+            <!-- Quote Container and Navigation Controls -->
+            <div class="flex items-center justify-center">
+                <!-- Previous Button -->
+                <button id="prev-quote" class="text-4xl text-gray-400 hover:text-teal-600 transition duration-300 p-2 opacity-80 disabled:opacity-30 disabled:cursor-not-allowed" aria-label="Previous quote">
+                    &lt;
+                </button>
+                
+                <!-- Quote Content -->
+                <div class="quote-card max-w-4xl mx-auto p-4 flex-grow">
+                    <!-- Stylized Quote Mark inside the card -->
+                    <div class="text-5xl sm:text-6xl leading-none text-gray-300 quote-font italic mb-3 opacity-60 text-center">
+                        &ldquo;
+                    </div>
+                    <p id="quote-text" class="quote-font italic leading-snug mb-2">
+                        <!-- Dynamic quote text here -->
+                    </p>
+                    <div class="text-lg font-medium text-gray-600 inline-block mb-4">
+                        — <span id="quote-author"></span>
+                    </div>
+
+                    <!-- Copy & Share controls -->
+                    <div class="mt-3 flex items-center gap-3 justify-center quote-actions">
+                        <button id="copy-quote" class="btn-primary inline-flex items-center gap-2 text-sm hover:opacity-95 transition" aria-label="Copy quote">
+                            Copy
+                        </button>
+                        <button id="share-quote" class="btn-secondary inline-flex items-center gap-2 text-sm hover:opacity-95 transition" aria-label="Share quote">
+                            Share
+                        </button>
+                        <span id="quote-share-status" class="text-sm text-gray-600 ml-2 opacity-90"></span>
+                    </div>
+                </div>
+                
+                <!-- Next Button -->
+                <button id="next-quote" class="text-4xl text-gray-400 hover:text-teal-600 transition duration-300 p-2 opacity-80 disabled:opacity-30 disabled:cursor-not-allowed" aria-label="Next quote">
+                    &gt;
+                </button>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Motivation Books Section -->
+    <section id="featured" class="py-16 sm:py-24 bg-gradient-to-br from-gray-50 to-indigo-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h3 class="text-5xl font-bold text-gray-900 mb-4">📚 Motivation Library</h3>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Explore powerful books designed to inspire, motivate, and accelerate your personal transformation journey</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Book Card 1 -->
+                <div class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 border border-teal-100 hover:border-teal-400">
+                    <div class="relative mb-4 overflow-hidden rounded-lg h-64">
+                        <img src="https://th.bing.com/th/id/R.30fd65d35e42a3353a24389c92e6c1ff?rik=ma0Qp06jziXqgg&pid=ImgRaw&r=0" alt="The Power of Habit Book Cover" class="w-full h-full object-cover rounded-lg shadow-md group-hover:scale-110 transition duration-300">
+                        <div class="absolute top-2 right-2 bg-teal-600 text-white px-3 py-1 rounded-full text-xs font-semibold">Popular</div>
+                    </div>
+                    <h4 class="text-xl font-semibold text-teal-700 mb-1"><a href="book-power-of-habit.html">The Power of Habit</a></h4>
+                    <p class="text-sm text-gray-500 mb-3">Charles Duhigg</p>
+                    <p class="text-gray-600 mb-4 text-sm">Understanding how habits work is the key to transforming your life and business.</p>
+                    <a href="book-power-of-habit.html" class="text-teal-600 hover:text-teal-800 font-medium text-sm flex items-center group/link">
+                        Read Summary
+                        <svg class="w-4 h-4 ml-1 group-hover/link:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Book Card 2 -->
+                <div class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 border border-teal-100 hover:border-teal-400">
+                    <div class="relative mb-4 overflow-hidden rounded-lg h-64">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=400&fit=crop" alt="Atomic Habits Book Cover" class="w-full h-full object-cover rounded-lg shadow-md group-hover:scale-110 transition duration-300">
+                        <div class="absolute top-2 right-2 bg-teal-600 text-white px-3 py-1 rounded-full text-xs font-semibold">Bestseller</div>
+                    </div>
+                    <h4 class="text-xl font-semibold text-teal-700 mb-1"><a href="book-atomic-habits.html">Atomic Habits</a></h4>
+                    <p class="text-sm text-gray-500 mb-3">James Clear</p>
+                    <p class="text-gray-600 mb-4 text-sm">Tiny changes, remarkable results. Learn the practical framework for continuous improvement.</p>
+                    <a href="book-atomic-habits.html" class="text-teal-600 hover:text-teal-800 font-medium text-sm flex items-center group/link">
+                        Read Summary
+                        <svg class="w-4 h-4 ml-1 group-hover/link:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Book Card 3 -->
+                <div class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 border border-teal-100 hover:border-teal-400">
+                    <div class="relative mb-4 overflow-hidden rounded-lg h-64">
+                        <img src="https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=300&h=400&fit=crop" alt="The 7 Habits Book Cover" class="w-full h-full object-cover rounded-lg shadow-md group-hover:scale-110 transition duration-300">
+                        <div class="absolute top-2 right-2 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Classic</div>
+                    </div>
+                    <h4 class="text-xl font-semibold text-teal-700 mb-1"><a href="book-7-habits.html">The 7 Habits</a></h4>
+                    <p class="text-sm text-gray-500 mb-3">Stephen Covey</p>
+                    <p class="text-gray-600 mb-4 text-sm">A classic guide to personal and professional effectiveness based on timeless principles.</p>
+                    <a href="book-7-habits.html" class="text-teal-600 hover:text-teal-800 font-medium text-sm flex items-center group/link">
+                        Read Summary
+                        <svg class="w-4 h-4 ml-1 group-hover/link:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Book Card 4 -->
+                <div class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 border border-teal-100 hover:border-teal-400">
+                    <div class="relative mb-4 overflow-hidden rounded-lg h-64">
+                        <img src="https://cf.shopee.ph/file/sg-11134201-22100-cm8rloo1ulivb7" alt="Mindset Book Cover" class="w-full h-full object-cover rounded-lg shadow-md group-hover:scale-110 transition duration-300">
+                        <div class="absolute top-2 right-2 bg-pink-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Trending</div>
+                    </div>
+                    <h4 class="text-xl font-semibold text-teal-700 mb-1"><a href="book-mindset.html">Mindset</a></h4>
+                    <p class="text-sm text-gray-500 mb-3">Carol S. Dweck</p>
+                    <p class="text-gray-600 mb-4 text-sm">The new psychology of success. Discover how a fixed or growth mindset impacts your achievements.</p>
+                    <a href="book-mindset.html" class="text-teal-600 hover:text-teal-800 font-medium text-sm flex items-center group/link">
+                        Read Summary
+                        <svg class="w-4 h-4 ml-1 group-hover/link:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Book Card 5 -->
+                <div class="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 border border-teal-100 hover:border-teal-400">
+                    <div class="relative mb-4 overflow-hidden rounded-lg h-64">
+                        <img src="https://parentotheca.com/wp-content/uploads/2021/12/IMG_5071-scaled.jpg" alt="Rich Dad Poor Dad Book Cover" class="w-full h-full object-cover rounded-lg shadow-md group-hover:scale-110 transition duration-300">
+                        <div class="absolute top-2 right-2 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Money Mindset</div>
+                    </div>
+                    <h4 class="text-xl font-semibold text-teal-700 mb-1"><a href="book-rich-dad-poor-dad.html">Rich Dad Poor Dad</a></h4>
+                    <p class="text-sm text-gray-500 mb-3">Robert T. Kiyosaki</p>
+                    <p class="text-gray-600 mb-4 text-sm">Learn why some people become wealthy while others struggle financially through contrasting money mindsets.</p>
+                    <a href="book-rich-dad-poor-dad.html" class="text-teal-600 hover:text-teal-800 font-medium text-sm flex items-center group/link">
+                        Read Summary
+                        <svg class="w-4 h-4 ml-1 group-hover/link:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Motivation Hub Section -->
+    <section id="motivation-hub" class="py-16 sm:py-24 bg-gradient-to-r from-teal-600 to-indigo-600 text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-5xl font-bold mb-4">🎯 Motivation Hub</h3>
+                <p class="text-lg opacity-90 max-w-2xl mx-auto">Build unstoppable habits with daily challenges and track your progress</p>
+            </div>
+
+            <!-- Streak & Stats Row -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Streak Counter -->
+                <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/30 motivation-card hover:shadow-2xl transition">
+                    <div class="text-sm opacity-80 mb-2">Current Streak</div>
+                    <div class="text-6xl font-extrabold mb-2 streak-counter" id="streak-count">0</div>
+                    <div class="text-sm opacity-80">Days</div>
+                    <button onclick="incrementStreak()" class="mt-4 bg-yellow-400 text-teal-700 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition">
+                        Mark Today Done ✓
+                    </button>
+                </div>
+
+                <!-- Total Books Read -->
+                <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/30 motivation-card hover:shadow-2xl transition" style="animation-delay: 0.1s;">
+                    <div class="text-sm opacity-80 mb-2">Books Explored</div>
+                    <div class="text-6xl font-extrabold mb-2" id="books-count">6</div>
+                    <div class="text-sm opacity-80">in Your Library</div>
+                    <button class="mt-4 bg-teal-400 text-teal-900 px-4 py-2 rounded-lg font-semibold hover:bg-teal-300 transition" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">
+                        Explore Books →
+                    </button>
+                </div>
+
+                <!-- Challenges Completed -->
+                <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 text-center border border-white/30 motivation-card hover:shadow-2xl transition" style="animation-delay: 0.2s;">
+                    <div class="text-sm opacity-80 mb-2">Challenges Done</div>
+                    <div class="text-6xl font-extrabold mb-2" id="challenges-count">0</div>
+                    <div class="text-sm opacity-80">this Week</div>
+                    <button onclick="completeChallenge()" class="mt-4 bg-green-400 text-teal-700 px-4 py-2 rounded-lg font-semibold hover:bg-green-300 transition">
+                        Complete Challenge ✓
+                    </button>
+                </div>
+            </div>
+
+            <!-- Daily Challenge Cards -->
+            <div class="mb-12">
+                <h4 class="text-2xl font-bold mb-6">Today's Challenges</h4>
+                <div class="max-w-4xl mx-auto bg-white/5 p-4 rounded-2xl">
+                    <div class="grid grid-cols-2 gap-6">
+                    <!-- Challenge 1 -->
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 border border-white/30 hover:bg-white/30 transition motivation-card" style="animation-delay: 0.3s;">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h5 class="text-xl font-semibold mb-2">Read 10 Minutes</h5>
+                                <p class="opacity-80 text-sm mb-4">Pick any book and read for 10 uninterrupted minutes today.</p>
+                            </div>
+                            <span class="text-3xl">📖</span>
+                        </div>
+                        <button onclick="markChallengeComplete(this)" class="w-full bg-yellow-400 text-teal-700 font-semibold py-2 rounded-lg hover:bg-yellow-300 transition">
+                            Mark Done
+                        </button>
+                    </div>
+
+                    <!-- Challenge 2 -->
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 border border-white/30 hover:bg-white/30 transition motivation-card" style="animation-delay: 0.4s;">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h5 class="text-xl font-semibold mb-2">Reflect & Write</h5>
+                                <p class="opacity-80 text-sm mb-4">Spend 5 minutes writing down one insight or lesson learned today.</p>
+                            </div>
+                            <span class="text-3xl">✍️</span>
+                        </div>
+                        <button onclick="markChallengeComplete(this)" class="w-full bg-green-400 text-teal-700 font-semibold py-2 rounded-lg hover:bg-green-300 transition">
+                            Mark Done
+                        </button>
+                    </div>
+
+                    <!-- Challenge 3 -->
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 border border-white/30 hover:bg-white/30 transition motivation-card" style="animation-delay: 0.5s;">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h5 class="text-xl font-semibold mb-2">Listen to Audio</h5>
+                                <p class="opacity-80 text-sm mb-4">Listen to an audio summary of your favorite book.</p>
+                            </div>
+                            <span class="text-3xl">🎧</span>
+                        </div>
+                        <button onclick="markChallengeComplete(this)" class="w-full bg-teal-400 text-teal-900 font-semibold py-2 rounded-lg hover:bg-teal-300 transition">
+                            Mark Done
+                        </button>
+                    </div>
+
+                    <!-- Challenge 4 -->
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 border border-white/30 hover:bg-white/30 transition motivation-card" style="animation-delay: 0.6s;">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h5 class="text-xl font-semibold mb-2">Share a Quote</h5>
+                                <p class="opacity-80 text-sm mb-4">Share an inspiring quote with someone and brighten their day.</p>
+                            </div>
+                            <span class="text-3xl">💬</span>
+                        </div>
+                        <button onclick="markChallengeComplete(this)" class="w-full bg-teal-400 text-teal-900 font-semibold py-2 rounded-lg hover:bg-teal-300 transition">
+                            Mark Done
+                        </button>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements / Badges -->
+            <div>
+                <h4 class="text-2xl font-bold mb-6">Your Achievements 🏆</h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div id="badge-starter" class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/30 opacity-50">
+                        <div class="text-4xl mb-2">🌟</div>
+                        <div class="text-sm font-semibold">Starter</div>
+                        <div class="text-xs opacity-70">3-day streak</div>
+                    </div>
+                    <div id="badge-reader" class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/30 opacity-50">
+                        <div class="text-4xl mb-2">📚</div>
+                        <div class="text-sm font-semibold">Reader</div>
+                        <div class="text-xs opacity-70">Read 2 books</div>
+                    </div>
+                    <div id="badge-grind" class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/30 opacity-50">
+                        <div class="text-4xl mb-2">⚡</div>
+                        <div class="text-sm font-semibold">Grind</div>
+                        <div class="text-xs opacity-70">7-day streak</div>
+                    </div>
+                    <div id="badge-legend" class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/30 opacity-50">
+                        <div class="text-4xl mb-2">👑</div>
+                        <div class="text-sm font-semibold">Legend</div>
+                        <div class="text-xs opacity-70">30-day streak</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action / Contact Footer -->
+    <footer id="contact" class="bg-teal-900 text-white py-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-3xl font-bold mb-4">Ready to Change Your Story?</h3>
+            <p class="text-lg mb-8 opacity-80 max-w-2xl mx-auto">
+                Join our newsletter for weekly summaries of top books and exclusive reading guides.
+            </p>
+            <form class="max-w-sm mx-auto flex flex-col sm:flex-row gap-3">
+                <input type="email" placeholder="Enter your email address" required class="flex-grow p-3 rounded-lg border border-gray-700 text-gray-900 focus:ring-yellow-500 focus:border-yellow-500">
+                <button type="submit" class="bg-yellow-400 text-teal-900 font-bold p-3 rounded-lg shadow-md hover:bg-yellow-300 transition duration-300">
+                    Subscribe
+                </button>
+            </form>
+
+            <div class="mt-10 pt-8 border-t border-teal-700">
+                <p class="text-sm opacity-70">&copy; 2024 RiseUp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const quotesData = [
+            { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+            { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+            { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+            { text: "Strive not to be a success, but rather to be of value.", author: "Albert Einstein" },
+            { text: "The mind is everything. What you think you become.", author: "Buddha" },
+            { text: "Don't count the days, make the days count.", author: "Muhammad Ali" },
+            { text: "Our greatest glory is not in never failing, but in rising up every time we fail.", author: "Ralph Waldo Emerson" },
+            { text: "The journey of a thousand miles begins with a single step.", author: "Lao Tzu" },
+            { text: "It is not the mountain we conquer but ourselves.", author: "Sir Edmund Hillary" },
+            { text: "The best time to plant a tree was 20 years ago. The second best time is now.", author: "Chinese Proverb" }
+        ];
+
+        let currentQuoteIndex = 0;
+        let autoAdvanceInterval;
+        const autoAdvanceTime = 6000; // 6 seconds
+        
+        const quoteTextElement = document.getElementById('quote-text');
+        const quoteAuthorElement = document.getElementById('quote-author');
+        const prevButton = document.getElementById('prev-quote');
+        const nextButton = document.getElementById('next-quote');
+
+
+        /**
+         * Updates the quote display based on the currentQuoteIndex.
+         * Adds a smooth fade transition effect.
+         */
+        function updateQuote() {
+            const quote = quotesData[currentQuoteIndex];
+
+            // Fade out current quote (remove .show so CSS transitions opacity -> 0)
+            quoteTextElement.classList.remove('show');
+            quoteAuthorElement.classList.remove('show');
+
+            // After the fade-out completes, update text then fade back in
+            setTimeout(() => {
+                quoteTextElement.textContent = `"${quote.text}"`;
+                quoteAuthorElement.textContent = quote.author;
+
+                // Fade in
+                quoteTextElement.classList.add('show');
+                quoteAuthorElement.classList.add('show');
+            }, 450); // match CSS transition timing
+
+            // Update button states
+            prevButton.disabled = currentQuoteIndex === 0;
+            nextButton.disabled = currentQuoteIndex === quotesData.length - 1;
+        }
+
+        /** Restarts the automatic quote cycling timer. */
+        function restartAutoAdvance() {
+            clearInterval(autoAdvanceInterval);
+            autoAdvanceInterval = setInterval(() => {
+                // If we are at the last quote, wrap back to the first one (0)
+                if (currentQuoteIndex === quotesData.length - 1) {
+                    currentQuoteIndex = 0;
+                } else {
+                    currentQuoteIndex++;
+                }
+                updateQuote();
+            }, autoAdvanceTime);
+        }
+
+        /** Moves to the next quote in the list and resets the timer. */
+        function showNextQuote() {
+            if (currentQuoteIndex < quotesData.length - 1) {
+                currentQuoteIndex++;
+                updateQuote();
+                restartAutoAdvance();
+            }
+        }
+
+        /** Moves to the previous quote in the list and resets the timer. */
+        function showPrevQuote() {
+            if (currentQuoteIndex > 0) {
+                currentQuoteIndex--;
+                updateQuote();
+                restartAutoAdvance();
+            }
+        }
+        
+
+
+        // Initialize on page load and attach event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Quotes Carousel Logic ---
+            updateQuote(); // Show the first quote
+            restartAutoAdvance(); // Start the auto advance timer
+            
+            prevButton.addEventListener('click', showPrevQuote);
+            nextButton.addEventListener('click', showNextQuote);
+        });
+    </script>
+</body>
+</html>
